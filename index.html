@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Política de Privacidade — RPGym</title>
+  <title>Privacy Policy / Política de Privacidade — RPGym</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
@@ -14,10 +14,13 @@
       padding: 40px 20px;
     }
     .container { max-width: 760px; margin: 0 auto; }
-    .logo {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 40px;
+
+    /* Header com logo + toggle de idioma */
+    .header-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 40px; flex-wrap: wrap;
     }
+    .logo { display: flex; align-items: center; gap: 12px; }
     .logo-icon {
       width: 48px; height: 48px; border-radius: 12px;
       background: #4CAF50; display: flex; align-items: center;
@@ -25,6 +28,23 @@
     }
     .logo-text { font-size: 22px; font-weight: bold; color: #fff; }
     .logo-sub { font-size: 12px; color: #555; }
+
+    .lang-toggle {
+      display: flex; gap: 4px; background: #1A1A1A;
+      border-radius: 10px; padding: 4px; border: 1px solid #252525;
+    }
+    .lang-toggle button {
+      background: transparent; border: none; cursor: pointer;
+      color: #666; font-size: 13px; font-weight: bold;
+      padding: 8px 14px; border-radius: 7px; letter-spacing: 0.5px;
+      transition: all 0.15s ease;
+    }
+    .lang-toggle button.active {
+      background: #4CAF50; color: #000;
+    }
+    .lang-toggle button:hover:not(.active) {
+      color: #ccc;
+    }
 
     h1 { color: #fff; font-size: 28px; font-weight: 900; margin-bottom: 8px; }
     .date { color: #555; font-size: 13px; margin-bottom: 40px; }
@@ -77,129 +97,481 @@
 
     hr { border: none; border-top: 1px solid #1A1A1A; margin: 36px 0; }
     strong { color: #ddd; }
+
+    /* Visibilidade controlada por classe no <html> */
+    html[data-lang="pt"] .lang-en { display: none; }
+    html[data-lang="en"] .lang-pt { display: none; }
   </style>
 </head>
 <body>
   <div class="container">
 
-    <div class="logo">
-      <div class="logo-icon">💪</div>
-      <div>
-        <div class="logo-text">RPGym</div>
-        <div class="logo-sub">by Gym Labs</div>
+    <div class="header-row">
+      <div class="logo">
+        <div class="logo-icon">💪</div>
+        <div>
+          <div class="logo-text">RPGym</div>
+          <div class="logo-sub">by Gym Labs</div>
+        </div>
+      </div>
+
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btn-pt" type="button" onclick="setLang('pt')">PT-BR</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
       </div>
     </div>
 
-    <h1>Política de Privacidade</h1>
-    <p class="date">Última atualização: 26 de março de 2026</p>
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- PORTUGUÊS                                                      -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="lang-pt">
+      <h1>Política de Privacidade</h1>
+      <p class="date">Última atualização: 26 de abril de 2026</p>
 
-    <h2>1. Quem somos</h2>
-    <p>
-      O <strong>RPGym</strong> é um aplicativo de gamificação de academia desenvolvido por
-      <strong>Gym Labs</strong>. Esta política explica quais dados coletamos, como usamos e
-      como protegemos suas informações pessoais.
-    </p>
-
-    <h2>2. Dados que coletamos</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Dado</th>
-          <th>Finalidade</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>E-mail / Conta Google</td><td>Criação e autenticação da conta</td></tr>
-        <tr><td>Localização GPS</td><td>Detectar academias próximas e registrar treinos</td></tr>
-        <tr><td>Nome do personagem, atributos, nível</td><td>Funcionamento do jogo</td></tr>
-        <tr><td>Histórico de treinos (data, duração)</td><td>Cálculo de XP, streak e recompensas</td></tr>
-        <tr><td>Dados de uso do app</td><td>Melhoria do serviço e anúncios</td></tr>
-      </tbody>
-    </table>
-    <p>Não coletamos dados bancários, documentos ou informações sensíveis além das listadas acima.</p>
-
-    <h2>3. Como usamos seus dados</h2>
-    <ul>
-      <li>Registrar e autenticar sua conta</li>
-      <li>Detectar sua presença em academias cadastradas para contabilizar treinos</li>
-      <li>Calcular recompensas, níveis e progressão do personagem</li>
-      <li>Exibir anúncios em vídeo (recompensados) via Google AdMob</li>
-      <li>Melhorar o funcionamento e experiência do app</li>
-    </ul>
-
-    <h2>4. Serviços de terceiros</h2>
-
-    <div class="card">
-      <h3>Supabase</h3>
-      <p>Armazenamento de dados em servidores nos EUA.</p>
-      <a href="https://supabase.com/privacy" target="_blank">Ver política de privacidade →</a>
-    </div>
-    <div class="card">
-      <h3>Google AdMob</h3>
-      <p>Exibição de anúncios em vídeo. Pode coletar identificadores de dispositivo e dados de interação.</p>
-      <a href="https://policies.google.com/privacy" target="_blank">Ver política de privacidade →</a>
-    </div>
-    <div class="card">
-      <h3>Google Sign-In</h3>
-      <p>Autenticação opcional via conta Google.</p>
-      <a href="https://policies.google.com/privacy" target="_blank">Ver política de privacidade →</a>
-    </div>
-    <div class="card">
-      <h3>Expo / EAS</h3>
-      <p>Plataforma de desenvolvimento e distribuição do app.</p>
-      <a href="https://expo.dev/privacy" target="_blank">Ver política de privacidade →</a>
-    </div>
-
-    <h2>5. Localização</h2>
-    <div class="highlight">
+      <h2>1. Quem somos</h2>
       <p>
-        O app solicita permissão de localização para identificar academias próximas.
-        A localização é usada <strong>apenas</strong> durante o uso do app e para o registro de treinos.
-        Você pode revogar essa permissão nas configurações do celular a qualquer momento —
-        o app continuará funcionando, mas o registro automático de treinos por GPS ficará indisponível.
+        O <strong>RPGym</strong> é um aplicativo de gamificação de academia desenvolvido por
+        <strong>Gym Labs</strong>. Esta política explica quais dados coletamos, como usamos e
+        como protegemos suas informações pessoais.
+      </p>
+      <p>
+        Esta política se aplica a todos os usuários, independentemente do país. Direitos
+        específicos sob LGPD (Brasil), GDPR (União Europeia), CCPA (Califórnia) e outras
+        leis aplicáveis estão descritos na seção 8.
+      </p>
+
+      <h2>2. Dados que coletamos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dado</th>
+            <th>Finalidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>E-mail / Conta Google / Apple ID</td><td>Criação e autenticação da conta</td></tr>
+          <tr><td>Nome do personagem, atributos, nível, classe</td><td>Funcionamento do jogo (RPG)</td></tr>
+          <tr><td>Localização GPS</td><td>Detectar locais de treino próximos e registrar treinos</td></tr>
+          <tr><td>Histórico de treinos (data, duração, local, distância, calorias)</td><td>Cálculo de XP, streak, recompensas e estatísticas</td></tr>
+          <tr><td>Token de notificação push (Expo/FCM)</td><td>Enviar notificações de eventos da Ordem, batalhas e treinos</td></tr>
+          <tr><td>Fotos enviadas (check-in manual, foto de rosto opcional)</td><td>Validação de check-ins por outros usuários e personalização visual do avatar</td></tr>
+          <tr><td>Dados de saúde via Health Connect / Apple Health (opcional)</td><td>Importar treinos de apps externos (Strava, Garmin, Samsung Health, etc.)</td></tr>
+          <tr><td>Identificadores de dispositivo (IDFA / Advertising ID)</td><td>Anúncios em vídeo (apenas usuários que assistem ads recompensados)</td></tr>
+          <tr><td>Dados de uso do app (telas visitadas, ações)</td><td>Diagnóstico, melhoria do serviço, prevenção de fraudes</td></tr>
+          <tr><td>Histórico de compras in-app (Gemas)</td><td>Processar pagamentos via Google Play Billing</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Não coletamos dados bancários, documentos de identidade ou dados sensíveis (raça,
+        religião, saúde detalhada além de exercícios). Pagamentos são processados pelo
+        Google Play — não temos acesso ao número do seu cartão.
+      </p>
+
+      <h2>3. Como usamos seus dados</h2>
+      <ul>
+        <li>Registrar e autenticar sua conta</li>
+        <li>Detectar sua presença em academias e outros locais de treino (pilates, yoga, lutas, etc.) cadastrados</li>
+        <li>Calcular recompensas, níveis e progressão do personagem</li>
+        <li>Enviar notificações push sobre eventos da Ordem, batalhas e atividade dos amigos</li>
+        <li>Permitir que membros da sua Ordem reajam e comentem nos seus check-ins</li>
+        <li>Exibir anúncios em vídeo (recompensados) via Google AdMob</li>
+        <li>Processar compras in-app via Google Play Billing</li>
+        <li>Sincronizar treinos do Health Connect / Apple Health (apenas com sua permissão explícita)</li>
+        <li>Detectar e prevenir fraudes (ex: simulação de treinos falsos)</li>
+        <li>Melhorar o funcionamento e experiência do app</li>
+      </ul>
+
+      <h2>4. Loot Boxes (Baús)</h2>
+      <div class="highlight">
+        <p>
+          O app contém <strong>baús</strong> que sorteiam itens cosméticos com base em probabilidades
+          de raridade. As probabilidades exatas estão disponíveis dentro do app (botão
+          "Probabilidades" na tela de Loja → Baús) e são fixas:
+        </p>
+        <ul style="margin-top: 8px;">
+          <li><strong>Baú de Suplementos (1.000 Gold):</strong> 5% Épico · 15% Raro · 80% Comum</li>
+          <li><strong>Carga Importada (50 Gemas):</strong> 1% Mítico · 9% Lendário · 30% Épico · 60% Raro</li>
+        </ul>
+        <p style="margin-top: 8px;">
+          Itens duplicados são automaticamente convertidos em 200 Gold de reembolso.
+          Em conformidade com regulações da Coreia do Sul e Lei Brasileira nº 15.211/2025
+          (Estatuto da Criança e do Adolescente Digital).
+        </p>
+      </div>
+
+      <h2>5. Serviços de terceiros</h2>
+
+      <div class="card">
+        <h3>Supabase</h3>
+        <p>Banco de dados, autenticação e armazenamento de fotos. Servidores nos EUA.</p>
+        <a href="https://supabase.com/privacy" target="_blank">Ver política de privacidade →</a>
+      </div>
+      <div class="card">
+        <h3>Google AdMob</h3>
+        <p>Exibição de anúncios em vídeo recompensados. Coleta identificadores de dispositivo.</p>
+        <a href="https://policies.google.com/privacy" target="_blank">Ver política de privacidade →</a>
+      </div>
+      <div class="card">
+        <h3>Google Sign-In / Google Play Billing</h3>
+        <p>Autenticação opcional via conta Google e processamento de compras in-app.</p>
+        <a href="https://policies.google.com/privacy" target="_blank">Ver política de privacidade →</a>
+      </div>
+      <div class="card">
+        <h3>Google Maps Platform</h3>
+        <p>Detecção de locais de treino próximos via Places API e visualização de mapa em Field Quests.</p>
+        <a href="https://policies.google.com/privacy" target="_blank">Ver política de privacidade →</a>
+      </div>
+      <div class="card">
+        <h3>Firebase Cloud Messaging (FCM)</h3>
+        <p>Entrega de notificações push para o seu dispositivo Android.</p>
+        <a href="https://firebase.google.com/support/privacy" target="_blank">Ver política de privacidade →</a>
+      </div>
+      <div class="card">
+        <h3>Apple Sign-In / Apple HealthKit</h3>
+        <p>Autenticação opcional via Apple ID e leitura de treinos do app Saúde (apenas iOS, com permissão).</p>
+        <a href="https://www.apple.com/legal/privacy/" target="_blank">Ver política de privacidade →</a>
+      </div>
+      <div class="card">
+        <h3>Health Connect (Android)</h3>
+        <p>Importação opcional de treinos de apps fitness (Strava, Garmin, Samsung Health, Mi Fitness, etc.).
+           Os dados são lidos do seu dispositivo apenas com sua permissão explícita.</p>
+        <a href="https://health.google/health-connect-android/" target="_blank">Saiba mais →</a>
+      </div>
+      <div class="card">
+        <h3>Expo / EAS</h3>
+        <p>Plataforma de desenvolvimento, distribuição do app e serviço de notificações push.</p>
+        <a href="https://expo.dev/privacy" target="_blank">Ver política de privacidade →</a>
+      </div>
+
+      <h2>6. Localização</h2>
+      <div class="highlight">
+        <p>
+          O app solicita permissão de localização para identificar academias e outros locais de treino
+          (pilates, yoga, lutas, dança, natação, escalada, parques, etc.) próximos a você. A localização
+          é usada <strong>apenas</strong> para registro de treinos e detecção automática quando você chega
+          ou sai do local.
+        </p>
+        <p style="margin-top: 8px;">
+          A permissão de "localização o tempo todo" (background) é <strong>opcional</strong> —
+          serve apenas para detecção automática enquanto o app está fechado. Você pode revogar
+          essa permissão nas configurações do celular a qualquer momento.
+        </p>
+      </div>
+
+      <h2>7. Fotos e mídia</h2>
+      <p>
+        Você pode enviar fotos voluntariamente em duas situações:
+      </p>
+      <ul>
+        <li><strong>Check-in manual:</strong> ao treinar fora de academia mapeada, envia uma foto do treino que será validada por votação dos membros da sua Ordem. As fotos ficam visíveis aos membros das ordens em que você participa.</li>
+        <li><strong>Foto de rosto (opcional):</strong> uma foto sua que aparece como overlay no avatar do personagem. Visível para outros usuários que verem seu perfil.</li>
+      </ul>
+      <p>
+        As fotos são armazenadas no Supabase Storage e podem ser excluídas a qualquer momento
+        pela tela do check-in ou pela tela de aparência do personagem.
+      </p>
+
+      <h2>8. Seus direitos</h2>
+      <p>De acordo com leis aplicáveis (LGPD, GDPR, CCPA e outras), você tem direito a:</p>
+      <ul>
+        <li><strong>Acessar</strong> os dados que temos sobre você</li>
+        <li><strong>Corrigir</strong> dados incompletos ou incorretos</li>
+        <li><strong>Excluir</strong> sua conta e todos os dados associados</li>
+        <li><strong>Revogar</strong> consentimentos previamente concedidos</li>
+        <li><strong>Portabilidade</strong> dos seus dados em formato legível por máquina</li>
+        <li><strong>Opor-se</strong> a determinados tipos de processamento (ex: anúncios personalizados)</li>
+        <li><strong>Não ser alvo</strong> de decisões automatizadas que produzam efeitos legais</li>
+      </ul>
+      <p>Para exercer qualquer direito, entre em contato: <strong>rpgymlabs@gmail.com</strong></p>
+      <p>
+        Usuários da União Europeia também podem registrar reclamação junto à autoridade de
+        proteção de dados local. Brasileiros podem contatar a ANPD (autoridade nacional).
+      </p>
+
+      <h2>9. Exclusão de conta</h2>
+      <p>
+        Para excluir sua conta e todos os dados, envie um e-mail para
+        <strong>rpgymlabs@gmail.com</strong> com o assunto <em>"Excluir conta"</em>
+        e o e-mail cadastrado. Os dados serão removidos em até 30 dias.
+      </p>
+
+      <h2>10. Menores de idade</h2>
+      <p>
+        O RPGym não é destinado a menores de <strong>13 anos</strong> (16 anos onde aplicável,
+        como na União Europeia). Não coletamos intencionalmente dados de crianças. Caso
+        identifique um menor cadastrado, entre em contato para exclusão imediata.
+      </p>
+      <p>
+        Em conformidade com o Estatuto da Criança e do Adolescente Digital do Brasil
+        (Lei nº 15.211/2025), aplicável a partir de 17/03/2026, implementaremos
+        verificação de idade e proteções específicas para menores quando exigido.
+      </p>
+
+      <h2>11. Transferências internacionais</h2>
+      <p>
+        Seus dados podem ser transferidos e processados em países fora do seu país de
+        residência, incluindo Estados Unidos, onde estão hospedados nossos servidores
+        (Supabase). Garantimos salvaguardas adequadas para essas transferências, como
+        Cláusulas Contratuais Padrão.
+      </p>
+
+      <h2>12. Retenção de dados</h2>
+      <p>
+        Mantemos seus dados enquanto sua conta estiver ativa. Após a exclusão da conta,
+        os dados são removidos em até 30 dias. Backups podem reter dados por até 90 dias
+        adicionais para fins de recuperação de desastres.
+      </p>
+
+      <h2>13. Alterações nesta política</h2>
+      <p>
+        Notificaremos sobre alterações relevantes por e-mail ou aviso no app.
+        O uso continuado após as alterações implica aceite da nova política.
       </p>
     </div>
 
-    <h2>6. Seus direitos (LGPD)</h2>
-    <p>De acordo com a <strong>Lei Geral de Proteção de Dados (Lei nº 13.709/2018)</strong>, você tem direito a:</p>
-    <ul>
-      <li><strong>Acessar</strong> os dados que temos sobre você</li>
-      <li><strong>Corrigir</strong> dados incompletos ou incorretos</li>
-      <li><strong>Excluir</strong> sua conta e todos os dados associados</li>
-      <li><strong>Revogar</strong> consentimentos previamente concedidos</li>
-      <li><strong>Portabilidade</strong> dos seus dados mediante solicitação</li>
-    </ul>
-    <p>Para exercer qualquer um desses direitos, entre em contato: <strong>rpgymlabs@gmail.com</strong></p>
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- ENGLISH                                                        -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div class="lang-en">
+      <h1>Privacy Policy</h1>
+      <p class="date">Last updated: April 26, 2026</p>
 
-    <h2>7. Exclusão de conta</h2>
-    <p>
-      Para excluir sua conta e todos os dados, envie um e-mail para
-      <strong>rpgymlabs@gmail.com</strong> com o assunto <em>"Excluir conta"</em>
-      e o e-mail cadastrado. Os dados serão removidos em até 30 dias.
-    </p>
+      <h2>1. Who we are</h2>
+      <p>
+        <strong>RPGym</strong> is a gym gamification app developed by
+        <strong>Gym Labs</strong>. This policy explains what data we collect, how we use it,
+        and how we protect your personal information.
+      </p>
+      <p>
+        This policy applies to all users regardless of country. Specific rights under
+        GDPR (European Union), CCPA (California), LGPD (Brazil), and other applicable
+        laws are described in section 8.
+      </p>
 
-    <h2>8. Menores de idade</h2>
-    <p>
-      O RPGym não é destinado a menores de 13 anos. Não coletamos intencionalmente dados
-      de crianças. Caso identifique um menor cadastrado, entre em contato para exclusão imediata.
-    </p>
+      <h2>2. Data we collect</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Email / Google Account / Apple ID</td><td>Account creation and authentication</td></tr>
+          <tr><td>Character name, attributes, level, class</td><td>Game functionality (RPG)</td></tr>
+          <tr><td>GPS location</td><td>Detect nearby workout venues and log workouts</td></tr>
+          <tr><td>Workout history (date, duration, location, distance, calories)</td><td>XP, streak, rewards and stats calculations</td></tr>
+          <tr><td>Push notification token (Expo/FCM)</td><td>Send notifications about Order events, battles and workouts</td></tr>
+          <tr><td>Uploaded photos (manual check-in, optional face photo)</td><td>Check-in validation by other users and avatar customization</td></tr>
+          <tr><td>Health data via Health Connect / Apple Health (optional)</td><td>Import workouts from external apps (Strava, Garmin, Samsung Health, etc.)</td></tr>
+          <tr><td>Device identifiers (IDFA / Advertising ID)</td><td>Video ads (only for users who watch rewarded ads)</td></tr>
+          <tr><td>App usage data (screens visited, actions)</td><td>Diagnostics, service improvement, fraud prevention</td></tr>
+          <tr><td>In-app purchase history (Gems)</td><td>Process payments via Google Play Billing</td></tr>
+        </tbody>
+      </table>
+      <p>
+        We do not collect banking data, identity documents, or sensitive data (race,
+        religion, detailed health beyond exercise). Payments are processed by Google Play —
+        we do not have access to your card number.
+      </p>
 
-    <h2>9. Alterações nesta política</h2>
-    <p>
-      Notificaremos sobre alterações relevantes por e-mail ou aviso no app.
-      O uso continuado após as alterações implica aceite da nova política.
-    </p>
+      <h2>3. How we use your data</h2>
+      <ul>
+        <li>Register and authenticate your account</li>
+        <li>Detect your presence at gyms and other workout venues (pilates, yoga, martial arts, etc.)</li>
+        <li>Calculate rewards, levels and character progression</li>
+        <li>Send push notifications about Order events, battles and friend activity</li>
+        <li>Allow Order members to react and comment on your check-ins</li>
+        <li>Display rewarded video ads via Google AdMob</li>
+        <li>Process in-app purchases via Google Play Billing</li>
+        <li>Sync workouts from Health Connect / Apple Health (only with your explicit permission)</li>
+        <li>Detect and prevent fraud (e.g., faking workouts)</li>
+        <li>Improve app functionality and user experience</li>
+      </ul>
+
+      <h2>4. Loot Boxes (Chests)</h2>
+      <div class="highlight">
+        <p>
+          The app contains <strong>chests</strong> that randomly award cosmetic items based on
+          rarity probabilities. The exact probabilities are available in-app (button
+          "Drop rates" on the Shop → Chests screen) and are fixed:
+        </p>
+        <ul style="margin-top: 8px;">
+          <li><strong>Supplement Chest (1,000 Gold):</strong> 5% Epic · 15% Rare · 80% Common</li>
+          <li><strong>Imported Cargo (50 Gems):</strong> 1% Mythic · 9% Legendary · 30% Epic · 60% Rare</li>
+        </ul>
+        <p style="margin-top: 8px;">
+          Duplicate items are automatically converted to 200 Gold as refund.
+          Compliant with South Korean regulations and Brazilian Law 15.211/2025
+          (Children and Adolescent Digital Statute).
+        </p>
+      </div>
+
+      <h2>5. Third-party services</h2>
+
+      <div class="card">
+        <h3>Supabase</h3>
+        <p>Database, authentication and photo storage. Servers in the United States.</p>
+        <a href="https://supabase.com/privacy" target="_blank">View privacy policy →</a>
+      </div>
+      <div class="card">
+        <h3>Google AdMob</h3>
+        <p>Display of rewarded video ads. Collects device identifiers.</p>
+        <a href="https://policies.google.com/privacy" target="_blank">View privacy policy →</a>
+      </div>
+      <div class="card">
+        <h3>Google Sign-In / Google Play Billing</h3>
+        <p>Optional authentication via Google account and in-app purchase processing.</p>
+        <a href="https://policies.google.com/privacy" target="_blank">View privacy policy →</a>
+      </div>
+      <div class="card">
+        <h3>Google Maps Platform</h3>
+        <p>Detection of nearby workout venues via Places API and map view in Field Quests.</p>
+        <a href="https://policies.google.com/privacy" target="_blank">View privacy policy →</a>
+      </div>
+      <div class="card">
+        <h3>Firebase Cloud Messaging (FCM)</h3>
+        <p>Delivery of push notifications to your Android device.</p>
+        <a href="https://firebase.google.com/support/privacy" target="_blank">View privacy policy →</a>
+      </div>
+      <div class="card">
+        <h3>Apple Sign-In / Apple HealthKit</h3>
+        <p>Optional authentication via Apple ID and reading workouts from the Health app (iOS only, with permission).</p>
+        <a href="https://www.apple.com/legal/privacy/" target="_blank">View privacy policy →</a>
+      </div>
+      <div class="card">
+        <h3>Health Connect (Android)</h3>
+        <p>Optional import of workouts from fitness apps (Strava, Garmin, Samsung Health, Mi Fitness, etc.).
+           Data is read from your device only with your explicit permission.</p>
+        <a href="https://health.google/health-connect-android/" target="_blank">Learn more →</a>
+      </div>
+      <div class="card">
+        <h3>Expo / EAS</h3>
+        <p>App development platform, distribution and push notification service.</p>
+        <a href="https://expo.dev/privacy" target="_blank">View privacy policy →</a>
+      </div>
+
+      <h2>6. Location</h2>
+      <div class="highlight">
+        <p>
+          The app requests location permission to identify gyms and other workout venues
+          (pilates, yoga, martial arts, dance, swimming, climbing, parks, etc.) near you.
+          Location is used <strong>only</strong> for workout logging and automatic detection
+          when you arrive at or leave a venue.
+        </p>
+        <p style="margin-top: 8px;">
+          The "all the time" location permission (background) is <strong>optional</strong> —
+          it only enables automatic detection while the app is closed. You can revoke this
+          permission in your device settings at any time.
+        </p>
+      </div>
+
+      <h2>7. Photos and media</h2>
+      <p>You can voluntarily upload photos in two situations:</p>
+      <ul>
+        <li><strong>Manual check-in:</strong> when training outside a mapped gym, you upload a workout photo that gets validated by Order members through voting. Photos are visible to members of the Orders you belong to.</li>
+        <li><strong>Face photo (optional):</strong> a photo of yours that appears as an overlay on the character's avatar. Visible to other users viewing your profile.</li>
+      </ul>
+      <p>
+        Photos are stored in Supabase Storage and can be deleted at any time via the
+        check-in screen or character appearance screen.
+      </p>
+
+      <h2>8. Your rights</h2>
+      <p>Under applicable laws (GDPR, CCPA, LGPD, and others), you have the right to:</p>
+      <ul>
+        <li><strong>Access</strong> the data we hold about you</li>
+        <li><strong>Correct</strong> incomplete or inaccurate data</li>
+        <li><strong>Delete</strong> your account and all associated data</li>
+        <li><strong>Withdraw</strong> consents previously granted</li>
+        <li><strong>Export</strong> your data in machine-readable format (data portability)</li>
+        <li><strong>Object</strong> to certain types of processing (e.g., personalized ads)</li>
+        <li><strong>Not be subject</strong> to automated decisions producing legal effects</li>
+      </ul>
+      <p>To exercise any right, contact: <strong>rpgymlabs@gmail.com</strong></p>
+      <p>
+        EU users may also lodge a complaint with their local data protection authority.
+        Brazilian users may contact ANPD (the national authority).
+      </p>
+
+      <h2>9. Account deletion</h2>
+      <p>
+        To delete your account and all data, send an email to
+        <strong>rpgymlabs@gmail.com</strong> with the subject <em>"Delete account"</em>
+        and your registered email. Data will be removed within 30 days.
+      </p>
+
+      <h2>10. Children</h2>
+      <p>
+        RPGym is not intended for children under <strong>13 years</strong> (16 in jurisdictions
+        where applicable, such as the EU). We do not knowingly collect data from children.
+        If you identify a minor with an account, please contact us for immediate removal.
+      </p>
+      <p>
+        In compliance with Brazil's Children and Adolescent Digital Statute (Law 15.211/2025),
+        applicable from March 17, 2026, we will implement age verification and specific
+        protections for minors when required.
+      </p>
+
+      <h2>11. International data transfers</h2>
+      <p>
+        Your data may be transferred to and processed in countries outside your country of
+        residence, including the United States where our servers are hosted (Supabase).
+        We ensure appropriate safeguards for these transfers, such as Standard Contractual
+        Clauses.
+      </p>
+
+      <h2>12. Data retention</h2>
+      <p>
+        We keep your data as long as your account is active. After account deletion, data is
+        removed within 30 days. Backups may retain data for up to 90 additional days for
+        disaster recovery purposes.
+      </p>
+
+      <h2>13. Changes to this policy</h2>
+      <p>
+        We will notify you about relevant changes via email or in-app notice.
+        Continued use after changes implies acceptance of the new policy.
+      </p>
+    </div>
 
     <hr />
 
     <div class="contact-box">
-      <p>Dúvidas sobre privacidade?</p>
+      <p class="lang-pt">Dúvidas sobre privacidade?</p>
+      <p class="lang-en">Privacy questions?</p>
       <a href="mailto:rpgymlabs@gmail.com">rpgymlabs@gmail.com</a>
       <p style="margin-top: 16px; font-size: 11px; color: #333;">
-        © 2026 Gym Labs · RPGym · Todos os direitos reservados
+        © 2026 Gym Labs · RPGym · <span class="lang-pt">Todos os direitos reservados</span><span class="lang-en">All rights reserved</span>
       </p>
     </div>
 
   </div>
+
+  <script>
+    function setLang(lang) {
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'pt' ? 'pt-BR' : 'en');
+      document.title = lang === 'pt'
+        ? 'Política de Privacidade — RPGym'
+        : 'Privacy Policy — RPGym';
+      try { localStorage.setItem('rpgym_privacy_lang', lang); } catch (_) {}
+      // Botões active
+      document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    }
+
+    // Detecção inicial: localStorage > ?lang=xx > navigator.language > pt
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('rpgym_privacy_lang'); } catch (_) {}
+      var urlLang = new URLSearchParams(window.location.search).get('lang');
+      var browserLang = (navigator.language || 'pt').toLowerCase();
+      var initialLang = saved
+        || (urlLang === 'en' || urlLang === 'pt' ? urlLang : null)
+        || (browserLang.startsWith('pt') ? 'pt' : 'en');
+      setLang(initialLang);
+    })();
+  </script>
 </body>
 </html>
